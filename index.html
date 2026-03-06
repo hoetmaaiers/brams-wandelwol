@@ -1,21 +1,345 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="nl">
 <head>
   <meta charset="UTF-8">
-  <title>View PDF</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brams Wonderwol</title>
   <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
+    :root {
+      color-scheme: light;
+      --bg: #f2f6ef;
+      --bg-gradient-1: rgba(95, 161, 70, 0.22);
+      --bg-gradient-2: rgba(79, 157, 67, 0.16);
+      --surface: #ffffff;
+      --text: #1b2a1c;
+      --text-strong: #172419;
+      --muted: #435445;
+      --brand: #4f9d43;
+      --brand-strong: #2f6f2a;
+      --accent: #edf5e9;
+      --note-text: #2a402d;
+      --hero-text: #1b311d;
+      --hero-shadow: 0 0 0 transparent;
+      --tagline: #203522;
+      --border: rgba(27, 42, 28, 0.12);
+      --shadow: 0 10px 28px rgba(18, 36, 20, 0.1);
+      --toggle-bg: #f7faf5;
+      --toggle-text: #17311a;
     }
-    embed {
-      width: 100%;
-      height: 100vh;
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b120d;
+      --bg-gradient-1: rgba(79, 157, 67, 0.33);
+      --bg-gradient-2: rgba(95, 161, 70, 0.22);
+      --surface: #131b14;
+      --text: #e4eee5;
+      --text-strong: #f7fff7;
+      --muted: #b7c6b8;
+      --brand: #4f9d43;
+      --brand-strong: #8bcf75;
+      --accent: #1a2a1f;
+      --note-text: #d6e7d7;
+      --hero-text: #ffffff;
+      --hero-shadow: 0 0 0 #000, 0 0 8px rgba(79, 157, 67, 0.9), 0 0 24px rgba(79, 157, 67, 0.6);
+      --tagline: #ffffff;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      --toggle-bg: rgba(255, 255, 255, 0.08);
+      --toggle-text: #f4fff2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+      background:
+        radial-gradient(circle at 14% 10%, var(--bg-gradient-1), transparent 35%),
+        radial-gradient(circle at 88% 86%, var(--bg-gradient-2), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .page {
+      width: min(100%, 880px);
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .theme-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: var(--toggle-bg);
+      color: var(--toggle-text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      text-align: center;
+      color: var(--hero-text);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 8px 0 14px;
+      font-size: clamp(1.8rem, 7vw, 3rem);
+      line-height: 1.12;
+      color: var(--hero-text);
+      text-shadow: var(--hero-shadow);
+    }
+
+    .hero img {
+      width: min(72vw, 230px);
+      height: auto;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      background: #efefef;
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.3rem;
+      line-height: 1.2;
+      color: var(--brand-strong);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    strong {
+      color: var(--text-strong);
+    }
+
+    .note {
+      border-left: 4px solid var(--brand);
+      background: var(--accent);
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      color: var(--note-text);
+    }
+
+    .contact a {
+      color: var(--brand-strong);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+
+    .tagline {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--tagline);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0b120d;
+        --bg-gradient-1: rgba(79, 157, 67, 0.33);
+        --bg-gradient-2: rgba(95, 161, 70, 0.22);
+        --surface: #131b14;
+        --text: #e4eee5;
+        --text-strong: #f7fff7;
+        --muted: #b7c6b8;
+        --brand: #4f9d43;
+        --brand-strong: #8bcf75;
+        --accent: #1a2a1f;
+        --note-text: #d6e7d7;
+        --hero-text: #ffffff;
+        --hero-shadow: 0 0 0 #000, 0 0 8px rgba(79, 157, 67, 0.9), 0 0 24px rgba(79, 157, 67, 0.6);
+        --tagline: #ffffff;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+        --toggle-bg: rgba(255, 255, 255, 0.08);
+        --toggle-text: #f4fff2;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        padding: 34px 24px 64px;
+      }
+
+      .section {
+        padding: 22px;
+        margin-top: 18px;
+      }
+
+      h2 {
+        font-size: 1.45rem;
+      }
+
+      .tagline {
+        font-size: 1.22rem;
+      }
     }
   </style>
 </head>
 <body>
-  <embed src="assets/Brams wandelwol.pdf" type="application/pdf">
+  <main class="page">
+    <div class="theme-row">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Wissel thema: auto, donker, licht">Thema: Auto</button>
+    </div>
+
+    <header class="hero">
+      <h1>Welkom bij Brams Wonderwol!</h1>
+      <img src="assets/brams-wonderwol-logo.jpeg" alt="Illustratie van Brams Wonderwol schaapje">
+    </header>
+
+    <section class="section">
+      <p>
+        Ook al zijn schoenen goed ingelopen of wandel je regelmatig, sommige voeten ontkomen gewoon niet aan blaren.
+        Goede kousen en blarenpleisters verzachten het leed, maar er is nog een zeer doeltreffende optie:
+        <strong>100% schapenwol</strong>.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>De kracht van 100% schapenwol</h2>
+      <p>
+        Schapenwol is een natuurproduct en is om meerdere redenen een effici&euml;nt middel.
+        Het bevat wolvet of <strong>lanoline</strong>, vet dat voorkomt in de wol van schapen.
+      </p>
+      <ul>
+        <li><strong>Lanoline verzorgt en verzacht de huid.</strong></li>
+        <li><strong>De wol werkt druk-ontlastend en voorkomt schuren.</strong></li>
+        <li><strong>De wol absorbeert het teveel aan vocht.</strong></li>
+        <li><strong>Wol houdt je voeten warm bij kou en koel bij warmte.</strong></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Toepassingen</h2>
+      <p>
+        Brams Wonderwol is een dankbaar product voor iedereen die last heeft van blaren.
+        Ook bij pijnlijke drukplekken door likdoorns of hallux valgus kan je met meer comfort op stap.
+        Heb je vaak last van zweetvoeten? Dan is Brams Wonderwol zeker het proberen waard.
+      </p>
+      <p>
+        Ook wie vaak last heeft van koude voeten of wintertenen, zal van het positieve effect genieten.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Hoe te gebruiken</h2>
+      <p>
+        Breng de wol in plukjes aan op de voet: op knokkels, drukgevoelige delen, bij likdoorns,
+        tussen de tenen, bij de hiel of op de wreef. Trek daarna je sok aan.
+      </p>
+      <p>
+        De wol vormt een natuurlijk kussen tussen huid, sok en schoen. Zo verklein je de kans op
+        blaarvorming, schuren en knelpunten. Tegelijk geeft de wol lanoline af en absorbeert ze zweet.
+      </p>
+      <p>
+        Vervang de plukjes bij voorkeur dagelijks. Door opname van huidvocht en afgifte van lanoline
+        neemt de werking na gebruik af.
+      </p>
+      <p class="note">
+        Personen met een lanoline-allergie of allergie voor schapenwol kunnen Brams Wonderwol niet gebruiken.
+        Alpaca-wol kan dan een alternatief zijn.
+      </p>
+    </section>
+
+    <section class="section contact">
+      <h2>Contact</h2>
+      <p>
+        Website: <a href="https://verrecht.myshopify.com" target="_blank" rel="noopener noreferrer">verrecht.myshopify.com</a>
+      </p>
+      <p>
+        Facebook: <a href="https://www.facebook.com/search/top?q=schapenhouderij%20jan%20verrecht" target="_blank" rel="noopener noreferrer">Schapenhouderij Jan Verrecht</a>
+      </p>
+      <p>
+        Instagram: <a href="https://www.instagram.com/schapenhouderijjanverrecht/" target="_blank" rel="noopener noreferrer">@schapenhouderijjanverrecht</a>
+      </p>
+    </section>
+
+    <p class="tagline">Brams Wonderwol, voor vrolijke voetjes!</p>
+  </main>
+
+  <script>
+    (function () {
+      var key = 'bw-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var modes = ['auto', 'dark', 'light'];
+      var labels = {
+        auto: 'Thema: Auto',
+        dark: 'Thema: Donker',
+        light: 'Thema: Licht'
+      };
+
+      function apply(mode) {
+        if (mode === 'auto') {
+          root.removeAttribute('data-theme');
+        } else {
+          root.setAttribute('data-theme', mode);
+        }
+
+        btn.textContent = labels[mode];
+        btn.setAttribute('data-mode', mode);
+      }
+
+      var stored = localStorage.getItem(key);
+      var initial = modes.indexOf(stored) >= 0 ? stored : 'auto';
+      apply(initial);
+
+      btn.addEventListener('click', function () {
+        var current = btn.getAttribute('data-mode') || 'auto';
+        var idx = modes.indexOf(current);
+        var next = modes[(idx + 1) % modes.length];
+        apply(next);
+        localStorage.setItem(key, next);
+      });
+    })();
+  </script>
 </body>
 </html>
